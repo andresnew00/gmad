@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ghana Make A Difference | Join the Navigator Circle</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8922A;
+    --gold-light: #E8B84B;
+    --forest: #1A3A2A;
+    --forest-mid: #2C5E3E;
+    --earth: #5C3D1E;
+    --cream: #FAF6EF;
+    --sand: #EDE4D3;
+    --white: #FFFFFF;
+    --text-dark: #1C1C1C;
+    --text-mid: #4A4A4A;
+    --text-light: #7A7A7A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,58,42,0.97);
+    backdrop-filter: blur(12px);
+    padding: 1rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--white);
+    padding: 0.6rem 1.4rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background:
+      linear-gradient(to bottom right, rgba(26,58,42,0.88), rgba(28,28,28,0.75)),
+      url('https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 7rem 1.5rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 80px;
+    background: linear-gradient(to bottom, transparent, var(--cream));
+  }
+  .hero-inner {
+    max-width: 820px;
+    animation: fadeUp 1.1s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: rgba(200,146,42,0.25);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.1rem;
+    border-radius: 50px;
+    margin-bottom: 1.4rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.3rem;
+  }
+  .hero h1 span { color: var(--gold-light); }
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: rgba(255,255,255,0.82);
+    line-height: 1.65;
+    max-width: 640px;
+    margin: 0 auto 2.2rem;
+    font-weight: 300;
+  }
+  .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s;
+    box-shadow: 0 4px 18px rgba(200,146,42,0.4);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,146,42,0.45); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: 1rem 2.2rem;
+    border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.45);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-secondary:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* VSL PLACEHOLDER */
+  .vsl-section {
+    background: var(--forest);
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+  .vsl-box {
+    max-width: 740px; margin: 0 auto;
+    background: rgba(255,255,255,0.06);
+    border: 2px dashed rgba(200,146,42,0.4);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+  }
+  .vsl-box p { margin-top: 0.5rem; font-size: 0.85rem; color: rgba(255,255,255,0.3); }
+
+  /* SECTION BASE */
+  section { padding: 5rem 1.5rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    color: var(--forest);
+  }
+  .section-body {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--text-mid);
+    max-width: 680px;
+  }
+
+  /* PAIN POINTS */
+  .pain {
+    background: var(--forest);
+    color: var(--white);
+  }
+  .pain .section-title { color: var(--white); }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .pain-card {
+    background: rgba(255,255,255,0.07);
+    border-left: 3px solid var(--gold);
+    border-radius: 10px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .pain-card.visible { opacity: 1; transform: translateY(0); }
+  .pain-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+  .pain-card p { font-size: 0.95rem; line-height: 1.65; color: rgba(255,255,255,0.75); }
+
+  /* WHY US / STATS */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin: 3rem 0;
+  }
+  .stat-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+    border-top: 4px solid var(--gold);
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .stat-card.visible { opacity: 1; transform: translateY(0); }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 900;
+    color: var(--forest);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.9rem; color: var(--text-light); margin-top: 0.4rem; line-height: 1.4; }
+
+  .testimonial-block {
+    background: var(--sand);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    position: relative;
+    margin-top: 2rem;
+  }
+  .testimonial-block::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--gold);
+    position: absolute;
+    top: -1rem; left: 1.5rem;
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .testimonial-text { font-size: 1.05rem; line-height: 1.7; color: var(--text-dark); font-style: italic; margin-bottom: 0.8rem; }
+  .testimonial-author { font-size: 0.85rem; font-weight: 600; color: var(--forest-mid); }
+
+  /* MRBEAST BADGE */
+  .cred-badge {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: var(--forest);
+    color: var(--gold-light);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+  }
+
+  /* 3 STEPS */
+  .steps { background: var(--sand); }
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .step-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.2rem 1.8rem;
+    position: relative;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .step-card.visible { opacity: 1; transform: translateY(0); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--sand);
+    position: absolute;
+    top: 1rem; right: 1.4rem;
+    line-height: 1;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .step-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--forest);
+    margin-bottom: 0.7rem;
+  }
+  .step-card p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.65; }
+
+  /* NAVIGATOR PROGRAM */
+  .navigator { background: var(--cream); }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+  .tier-card {
+    border-radius: 18px;
+    padding: 2.2rem 1.8rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .tier-card.visible { opacity: 1; transform: translateY(0); }
+  .tier-card.entry { background: var(--white); border: 2px solid var(--sand); }
+  .tier-card.mid { background: var(--forest); color: var(--white); }
+  .tier-card.champion { background: var(--gold); }
+  .tier-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .entry .tier-badge { background: var(--sand); color: var(--text-mid); }
+  .mid .tier-badge { background: rgba(255,255,255,0.15); color: var(--gold-light); }
+  .champion .tier-badge { background: rgba(255,255,255,0.3); color: var(--forest); }
+  .tier-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .entry .tier-name, .champion .tier-name { color: var(--forest); }
+  .mid .tier-name { color: var(--white); }
+  .tier-price {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .entry .tier-price { color: var(--gold); }
+  .mid .tier-price { color: var(--gold-light); }
+  .champion .tier-price { color: var(--forest); }
+  .tier-price span { font-size: 1rem; font-weight: 400; }
+  .tier-perks { list-style: none; }
+  .tier-perks li {
+    display: flex; align-items: flex-start; gap: 0.6rem;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    margin-bottom: 0.6rem;
+  }
+  .entry .tier-perks li { color: var(--text-mid); }
+  .mid .tier-perks li { color: rgba(255,255,255,0.82); }
+  .champion .tier-perks li { color: var(--forest); }
+  .tier-perks li::before { content: '✓'; font-weight: 700; color: var(--gold); flex-shrink: 0; }
+  .mid .tier-perks li::before { color: var(--gold-light); }
+  .champion .tier-perks li::before { color: var(--forest); }
+  .tier-cta {
+    display: block; text-align: center;
+    margin-top: 1.5rem;
+    padding: 0.85rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .entry .tier-cta { background: var(--forest); color: var(--white); }
+  .entry .tier-cta:hover { background: var(--forest-mid); }
+  .mid .tier-cta { background: var(--gold); color: var(--white); }
+  .mid .tier-cta:hover { background: var(--gold-light); }
+  .champion .tier-cta { background: var(--forest); color: var(--white); }
+  .champion .tier-cta:hover { background: #0f2218; }
+
+  /* DONATION FORM */
+  .donate-section {
+    background: var(--forest);
+    text-align: center;
+    padding: 5rem 1.5rem;
+  }
+  .donate-section .section-title { color: var(--white); }
+  .donate-section .section-body { color: rgba(255,255,255,0.7); margin: 0 auto 2rem; }
+  .donate-form-placeholder {
+    max-width: 560px; margin: 0 auto;
+    background: rgba(255,255,255,0.08);
+    border: 2px dashed rgba(200,146,42,0.4);
+    border-radius: 16px;
+    padding: 3rem 2rem;
+    color: rgba(255,255,255,0.4);
+    font-size: 0.9rem;
+  }
+  .amount-row {
+    display: flex; flex-wrap: wrap; gap: 0.7rem; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .amount-btn {
+    background: rgba(255,255,255,0.12);
+    color: var(--white);
+    border: 2px solid rgba(200,146,42,0.4);
+    padding: 0.7rem 1.3rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .amount-btn:hover, .amount-btn.active { background: var(--gold); border-color: var(--gold); }
+
+  /* FAQs */
+  .faqs { background: var(--cream); }
+  .faq-list { margin-top: 2.5rem; }
+  .faq-item {
+    border-bottom: 1px solid var(--sand);
+    padding: 1.3rem 0;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--forest);
+    gap: 1rem;
+  }
+  .faq-q span { transition: transform 0.25s; font-size: 1.2rem; color: var(--gold); }
+  .faq-a {
+    font-size: 0.95rem;
+    color: var(--text-mid);
+    line-height: 1.7;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.25s;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-top: 0.8rem; }
+  .faq-item.open .faq-q span { transform: rotate(45deg); }
+
+  /* EMAIL OPT-IN */
+  .optin {
+    background: var(--sand);
+    text-align: center;
+  }
+  .optin .section-title { color: var(--forest); }
+  .optin-form {
+    max-width: 460px;
+    margin: 2rem auto 0;
+    display: flex; gap: 0.7rem; flex-wrap: wrap;
+  }
+  .optin-form input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.85rem 1.2rem;
+    border-radius: 50px;
+    border: 2px solid rgba(26,58,42,0.2);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .optin-form input:focus { border-color: var(--forest-mid); }
+  .optin-form button {
+    background: var(--forest);
+    color: var(--white);
+    border: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.25s;
+  }
+  .optin-form button:hover { background: var(--forest-mid); }
+  .optin-note { font-size: 0.8rem; color: var(--text-light); margin-top: 0.8rem; }
+
+  /* FOOTER */
+  footer {
+    background: #0E2019;
+    color: rgba(255,255,255,0.6);
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+  .footer-tax { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.7; }
+  .footer-tax strong { color: var(--gold); }
+
+  /* PARTNER BADGE */
+  .partner-strip {
+    background: var(--cream);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--sand);
+  }
+  .partner-strip p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 0.8rem; }
+  .partner-pills { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .partner-pill {
+    background: var(--white);
+    border: 1px solid var(--sand);
+    border-radius: 50px;
+    padding: 0.45rem 1.1rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .hero-buttons { flex-direction: column; align-items: center; }
+    .optin-form { flex-direction: column; }
+    nav { padding: 0.8rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Ghana Make A Difference</a>
+  <a href="#donate" class="nav-cta">Join the Circle</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <span class="hero-eyebrow">100% of your gift reaches Ghana</span>
+    <h1>Former child slaves are <span>learning, healing,</span> and building futures</h1>
+    <p class="hero-sub">Join the Navigator Circle and give $17/month to shelter, educate, and reunite children rescued from forced labor on Lake Volta. Every cent you give goes straight to Ghana.</p>
+    <div class="hero-buttons">
+      <a href="#donate" class="btn-primary">Become a Navigator</a>
+      <a href="#why-us" class="btn-secondary">See the Impact</a>
+    </div>
+  </div>
+</section>
+
+<!-- VSL PLACEHOLDER -->
+<div class="vsl-section">
+  <div class="vsl-box">
+    [ VIDEO SALES LETTER PLACEHOLDER ]
+    <p>Insert your GMAD video here — a 2-3 minute intro from Austin or Cory showing life inside the children's home.</p>
+  </div>
+</div>
+
+<!-- PAIN POINTS -->
+<section class="pain">
+  <div class="container">
+    <span class="section-label" style="color:var(--gold-light);">The problem</span>
+    <h2 class="section-title">20,000 children trapped on Lake Volta. You already know this isn't right.</h2>
+    <div class="pain-grid">
+      <div class="pain-card">
+        <h3>They're working before they can read.</h3>
+        <p>Most children rescued by GMAD have never set foot in a classroom. They've spent their childhood hauling nets in the dark water, not learning to read or dream.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Rescue is just the beginning.</h3>
+        <p>Being pulled from a fishing boat doesn't heal the wounds. Years of abuse, malnutrition, and trauma need time, care, and a place to call home.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Special-needs children are abandoned first.</h3>
+        <p>In Ghana, disability is often seen as a curse. These kids are left behind not once, but twice: by their community and by a system that has no place for them.</p>
+      </div>
+      <div class="pain-card">
+        <h3>Treatable conditions ruin entire families.</h3>
+        <p>When a parent can't access surgery or basic medical care, the whole household collapses. Children become vulnerable. The cycle starts again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why-us">
+  <div class="container">
+    <span class="section-label">Why GMAD</span>
+    <h2 class="section-title">You asked who's actually doing the work. This is them.</h2>
+    <p class="section-body">GMAD was started in 2012 by Cory and Stacey Hofman after a trip to Ghana left them unable to look away. On five acres of land donated by the local village chief, they built a children's home, a school, a dental and medical clinic, and a surgical center. Today, more than 50 full-time Ghanaian staff care for rescued children around the clock, and 100+ volunteers travel from the USA each year to help.</p>
+
+    <div class="cred-badge" style="margin-top:2rem;">
+      ⭐ Featured partner of MrBeast Philanthropy — surgical center completed October 2024
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">of donations go directly to Ghana. Overhead is covered separately.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">full-time Ghanaian staff employed at the GMAD home</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">operating rooms in the new surgical center serving rescued children for free</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">2012</div>
+        <div class="stat-label">founded. Over a decade of on-the-ground impact in Ghana's Central Region</div>
+      </div>
+    </div>
+
+    <div class="testimonial-block">
+      <p class="testimonial-text">These kids talk about becoming teachers, studying computer programming, or their plans to serve a church mission. It's amazing. It's easy to forget they were former slaves.</p>
+      <div class="testimonial-author">Austin Johnson, Executive Director, Ghana Make A Difference</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 STEPS -->
+<section class="steps">
+  <div class="container">
+    <span class="section-label">How it works</span>
+    <h2 class="section-title">Three steps from your wallet to a child's future.</h2>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🧭</div>
+        <h3>Choose Your Navigator Level</h3>
+        <p>Pick the monthly amount that fits your life. Every tier gets your full gift to Ghana. You can change or cancel any time.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">🏠</div>
+        <h3>Your Gift Goes to Work</h3>
+        <p>Your dollars fund shelter, meals, school, medical care, and the social workers who reunite children with their families. Not one cent covers admin.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">🌱</div>
+        <h3>Watch a Child Become Themselves</h3>
+        <p>Monthly impact emails show you real names, real progress, real stories. You'll know exactly what your gift made possible.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="#donate" class="btn-primary">Join the Navigator Circle</a>
+    </div>
+  </div>
+</section>
+
+<!-- NAVIGATOR TIERS -->
+<section class="navigator">
+  <div class="container">
+    <span class="section-label">The Navigator Circle</span>
+    <h2 class="section-title">Navigating children from the net of slavery to freedom since 2012.</h2>
+    <p class="section-body">Almost half of all the good that has happened at GMAD can be traced directly back to monthly donors. Join them.</p>
+    <div class="tier-grid">
+      <div class="tier-card entry">
+        <div class="tier-badge">Crew</div>
+        <div class="tier-name">First Mate</div>
+        <div class="tier-price">$15 <span>/month</span></div>
+        <ul class="tier-perks">
+          <li>Monthly impact email with a real child's story</li>
+          <li>Name listed on our digital donor wall</li>
+          <li>Exclusive Navigator T-shirt (shipped free in the USA)</li>
+          <li>Annual tax receipt for full donation</li>
+        </ul>
+        <a href="https://www.ghanamakeadifference.org/navigator.html" class="tier-cta">Join as First Mate</a>
+      </div>
+      <div class="tier-card mid">
+        <div class="tier-badge">Most Popular</div>
+        <div class="tier-name">Navigator</div>
+        <div class="tier-price">$35 <span>/month</span></div>
+        <ul class="tier-perks">
+          <li>Everything in First Mate</li>
+          <li>Behind-the-scenes monthly video update from the GMAD home</li>
+          <li>Access to private GMAD Navigator community</li>
+          <li>Quarterly photo of a child your gift is helping</li>
+        </ul>
+        <a href="https://www.ghanamakeadifference.org/navigator.html" class="tier-cta">Join as Navigator</a>
+      </div>
+      <div class="tier-card champion">
+        <div class="tier-badge">Champion</div>
+        <div class="tier-name">Trailblazer</div>
+        <div class="tier-price">$100 <span>/month</span></div>
+        <ul class="tier-perks">
+          <li>Everything in Navigator</li>
+          <li>Personal birthday acknowledgment from Executive Director Austin Johnson</li>
+          <li>Dedicated impact report: your name tied to a real child's journey</li>
+          <li>Annual video call with the GMAD team in Ghana</li>
+        </ul>
+        <a href="https://www.ghanamakeadifference.org/navigator.html" class="tier-cta">Join as Trailblazer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DONATION FORM -->
+<section class="donate-section" id="donate">
+  <h2 class="section-title">Your entire gift lands in Ghana. Today.</h2>
+  <p class="section-body">$17/month is the average gift. It shelters a child who once had nothing. Set it once. Cancel any time.</p>
+  <div class="donate-form-placeholder">
+    <div class="amount-row">
+      <button class="amount-btn" onclick="setAmount(this)">$10/mo</button>
+      <button class="amount-btn active" onclick="setAmount(this)">$17/mo</button>
+      <button class="amount-btn" onclick="setAmount(this)">$35/mo</button>
+      <button class="amount-btn" onclick="setAmount(this)">$100/mo</button>
+      <button class="amount-btn" onclick="setAmount(this)">Other</button>
+    </div>
+    <p style="color:rgba(255,255,255,0.55); font-size:0.9rem; margin-bottom:1.2rem;">[ EMBED YOUR DONATION FORM HERE — PayPal, Stripe, or your giving platform ]</p>
+    <a href="https://www.ghanamakeadifference.org/navigator.html" class="btn-primary" style="display:inline-block;">Give Monthly on GMAD.org</a>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section class="faqs">
+  <div class="container">
+    <span class="section-label">Questions</span>
+    <h2 class="section-title">Things good donors actually ask.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is my donation really 100% tax-deductible? <span>+</span></div>
+        <div class="faq-a">Yes. Ghana Make A Difference is a registered 501(c)(3) nonprofit. Tax I.D. number: 45-5615778. Your entire gift is tax-deductible to the fullest extent allowed by law. You'll receive an annual receipt.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Does 100% of my money actually go to Ghana? <span>+</span></div>
+        <div class="faq-a">Yes. A dedicated group of donors and volunteer program fees cover all of GMAD's overhead costs, including credit card processing fees. When you donate $50, $50 reaches Ghana. An independent CPA reviews U.S. finances annually, and a local Ghanaian accountant audits the in-country books.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I cancel my monthly gift at any time? <span>+</span></div>
+        <div class="faq-a">Absolutely. There's no contract, no penalty, and no guilt. Email gmad@ghanamakeadifference.org and it's done. We'd love to keep you in the loop with free email updates even if you pause your gift.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How does GMAD decide which children to take in? <span>+</span></div>
+        <div class="faq-a">GMAD works directly with Ghana's Department of Social Welfare and partner organizations like the International Justice Mission. Children who have been rescued from trafficking, abandoned, or have special needs are referred and assessed. Every child accepted has a social worker assigned to work toward family reintegration or placement in a new permanent family.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What's the goal — do children stay at GMAD forever? <span>+</span></div>
+        <div class="faq-a">No. GMAD is a temporary home, not a permanent institution. The goal is always family: reuniting children with their biological family when safe, or placing them in a new adoptive or foster family. Research shows that no institution can replace a family, and GMAD's entire model is built around that truth.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the MrBeast surgical center? <span>+</span></div>
+        <div class="faq-a">In October 2024, GMAD completed a state-of-the-art surgical center on their property in Ghana's Central Region, built in partnership with Beast Philanthropy (MrBeast's charitable branch). The center has three operating rooms, recovery areas, and locker rooms, allowing surgeons to operate on-site rather than transporting vulnerable children to distant hospitals. It's one of the most significant healthcare investments in the region.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How will I know my gift is making a real difference? <span>+</span></div>
+        <div class="faq-a">Navigator members receive monthly impact emails with real stories from the GMAD home. Higher-tier members receive behind-the-scenes video updates and personal impact reports. GMAD also publishes annual reports and Form 990s publicly, so you can follow every dollar.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I volunteer in Ghana? <span>+</span></div>
+        <div class="faq-a">Yes! GMAD welcomes volunteers year-round and runs four organized medical mission trips per year (dental, eye, and two surgical missions). Visit ghanamakeadifference.org/volunteer.html to learn about current opportunities, fees, and requirements including background checks.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What medical services does GMAD provide? <span>+</span></div>
+        <div class="faq-a">GMAD operates a year-round clinic and now the MrBeast-funded surgical center. Medical missions bring dentists, optometrists, primary care physicians, and surgeons to Ghana each year. These services are provided free to children at the shelter and to members of the surrounding community. Hundreds of families receive care each year through these missions.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is GMAD a religious organization? <span>+</span></div>
+        <div class="faq-a">GMAD's founders are people of faith and believe in the importance of family as a foundation for children's development. The organization serves children of all backgrounds and faiths. Their programs are open to all, and their belief that every child deserves a loving home drives everything they do.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL OPT-IN -->
+<section class="optin">
+  <div class="container">
+    <span class="section-label">Stay Connected</span>
+    <h2 class="section-title">Add real impact to your inbox.</h2>
+    <p class="section-body" style="margin:0 auto 0.5rem;">Get monthly stories straight from Ghana. Real kids. Real names. Real progress. Unsubscribe anytime.</p>
+    <div class="optin-form">
+      <input type="email" placeholder="Your email address">
+      <button type="button">Send Me Stories</button>
+    </div>
+    <p class="optin-note">Unsubscribe anytime. We'll never share your information.</p>
+  </div>
+</section>
+
+<!-- PARTNER STRIP -->
+<div class="partner-strip">
+  <p>Trusted partners and credibility</p>
+  <div class="partner-pills">
+    <span class="partner-pill">🎥 MrBeast Philanthropy</span>
+    <span class="partner-pill">⚖️ International Justice Mission</span>
+    <span class="partner-pill">🏥 Ghana Health Services</span>
+    <span class="partner-pill">🤝 Latter-Day Saint Charities</span>
+    <span class="partner-pill">✅ Independent CPA Reviewed</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Ghana Make A Difference</div>
+  <div class="footer-links">
+    <a href="https://www.ghanamakeadifference.org/about.html">About</a>
+    <a href="https://www.ghanamakeadifference.org/donate.html">Donate</a>
+    <a href="https://www.ghanamakeadifference.org/navigator.html">Navigator Circle</a>
+    <a href="https://www.ghanamakeadifference.org/volunteer.html">Volunteer</a>
+    <a href="https://www.ghanamakeadifference.org/finances.html">Finances</a>
+    <a href="https://www.ghanamakeadifference.org/annual-report.html">Annual Reports</a>
+  </div>
+  <p class="footer-tax">
+    <strong>Ghana Make A Difference is a 501(c)(3) nonprofit.</strong><br>
+    Tax I.D. Number: 45-5615778 · All donations are tax-deductible · 100% Giving Model<br>
+    P.O. Box 55, Star, ID 83669 · gmad@ghanamakeadifference.org<br>
+    &copy; 2025 Ghana Make A Difference Inc. All rights reserved.
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.pain-card, .stat-card, .step-card, .tier-card').forEach(el => observer.observe(el));
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Amount selector
+  function setAmount(btn) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
